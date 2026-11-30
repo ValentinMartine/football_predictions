@@ -20,6 +20,7 @@ import pandas as pd
 import soccerdata as sd
 
 from build_lineups import LEAGUES, POS_GROUP, player_note
+from src.saison import annee_debut
 
 ROOT = Path(__file__).resolve().parents[1]
 OUT = ROOT / "data" / "computed_ratings_history.json"
@@ -235,10 +236,15 @@ def aggregate_season_resilient(start_year: int, leagues: list[str], errors: list
 def main() -> int:
     parser = argparse.ArgumentParser()
     parser.add_argument("--from-season", type=int, default=2014)
-    parser.add_argument("--to-season", type=int, default=2025)
+    parser.add_argument("--to-season", type=int, default=annee_debut())
     parser.add_argument("--league", action="append", choices=LEAGUES, help="Restrict to one or more soccerdata league names.")
     parser.add_argument("--force", action="store_true", help="Recompute seasons already present.")
+    parser.add_argument("--saison-courante", action="store_true", help="Recalcule la seule saison en cours.")
     args = parser.parse_args()
+    # Mise à jour quotidienne : seule la saison en cours change, on la recalcule.
+    if args.saison_courante:
+        args.from_season = args.to_season = annee_debut()
+        args.force = True
 
     leagues = args.league or LEAGUES
     payload = load_existing()

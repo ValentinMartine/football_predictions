@@ -16,6 +16,8 @@ sys.path.insert(0, str(Path(__file__).resolve().parents[1]))
 
 import pandas as pd
 import soccerdata as sd
+from src.ecriture import ecrire_json_si_non_vide
+from src.saison import saison_libelle, saison_soccerdata
 
 ROOT = Path(__file__).resolve().parents[1]
 OUT = ROOT / "data" / "lineups.json"
@@ -122,7 +124,7 @@ def _pick(cols, *cands):
 
 
 def main() -> None:
-    us = sd.Understat(leagues=LEAGUES, seasons="2025")
+    us = sd.Understat(leagues=LEAGUES, seasons=saison_soccerdata())
     sched = us.read_schedule().reset_index()
     pm = us.read_player_match_stats().reset_index()
     shots = us.read_shot_events().reset_index()
@@ -475,7 +477,7 @@ def main() -> None:
         }
         matched += 1
 
-    OUT.write_text(json.dumps(lineups, ensure_ascii=False, indent=1), encoding="utf-8")
+    ecrire_json_si_non_vide(OUT, lineups, matched)
     print(f"lineups matched: {matched}/{len(recent)} matches -> {OUT.name}")
     if missing:
         print("not matched:")
@@ -519,7 +521,7 @@ def main() -> None:
                 if pos and pos != "Sub":
                     a["pos_counts"][pos] = a["pos_counts"].get(pos, 0) + 1
     ratings = {
-        "season": "2025-2026",
+        "season": saison_libelle(),
         "note": "Moyennes saison complète (toutes journées Understat), formule « ma note » v1.5.",
         "teams": {team: {"power": round(t["power_sum"] / t["matches"], 1), "matches": t["matches"]}
                   for team, t in agg_teams.items() if t["matches"] >= 5},

@@ -21,6 +21,7 @@ sys.path.insert(0, str(Path(__file__).resolve().parents[1]))
 
 import pandas as pd
 import soccerdata as sd
+from src.saison import saison_soccerdata
 
 ROOT = Path(__file__).resolve().parents[1]
 OUT = ROOT / "data" / "match_events.json"
@@ -67,7 +68,7 @@ def main() -> int:
     preds = json.loads((ROOT / "data" / "predictions.json").read_text(encoding="utf-8"))
     recent = sorted(preds["recent_matches"], key=lambda m: m["date"], reverse=True)[:MAX_MATCHES]
 
-    fb = sd.FBref(leagues=LEAGUES, seasons="2025")
+    fb = sd.FBref(leagues=LEAGUES, seasons=saison_soccerdata())
     sched = fb.read_schedule().reset_index()
     sh = _pick(sched.columns, "home_team")
     sa = _pick(sched.columns, "away_team")

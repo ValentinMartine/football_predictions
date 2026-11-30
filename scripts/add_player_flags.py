@@ -14,6 +14,7 @@ sys.path.insert(0, str(Path(__file__).resolve().parents[1]))
 
 import pandas as pd
 import soccerdata as sd
+from src.saison import saison_soccerdata
 
 ROOT = Path(__file__).resolve().parents[1]
 STATS = ROOT / "data" / "understat_stats.json"
@@ -65,7 +66,7 @@ def _nation_code(val) -> str | None:
 
 def main() -> None:
     try:
-        fb = sd.FBref(leagues=LEAGUES, seasons="2025")
+        fb = sd.FBref(leagues=LEAGUES, seasons=saison_soccerdata())
         ps = fb.read_player_season_stats(stat_type="standard").reset_index()
     except Exception as exc:
         _restore_tracked_stats()

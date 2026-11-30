@@ -11,13 +11,14 @@ sys.path.insert(0, str(Path(__file__).resolve().parents[1]))
 
 import pandas as pd
 import soccerdata as sd
+from src.saison import saison_libelle, saison_soccerdata
 
 from scripts.add_player_flags import FIFA2ISO, _nation_code
 
 ROOT = Path(__file__).resolve().parents[1]
 OUT = ROOT / "data" / "national_player_form.json"
 LEAGUES = ["ENG-Premier League", "ESP-La Liga", "ITA-Serie A", "GER-Bundesliga", "FRA-Ligue 1"]
-SEASON = "2025"
+SEASON = saison_soccerdata()
 MINUTES_MIN = 300
 
 FIFA_TO_TEAM = {
@@ -145,7 +146,7 @@ def main() -> None:
     payload = {
         "generated_at": datetime.now(timezone.utc).isoformat(timespec="seconds"),
         "source": "Understat player season stats + FBref nationalities via soccerdata",
-        "season": "2025-2026",
+        "season": saison_libelle(),
         "coverage": "Players in Big Five leagues with at least 300 minutes.",
         "limitations": (
             "This is a national-player-pool proxy, not an official national-team roster. "

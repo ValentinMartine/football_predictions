@@ -49,6 +49,8 @@ def main() -> None:
     run([sys.executable, "scripts/fetch_sofascore_ratings.py"], check=False, timeout=180)
     run([sys.executable, "scripts/fetch_match_events.py"], check=False, timeout=240)
     run([sys.executable, "scripts/build_lineups.py"], check=False, timeout=90)
+    # Historique des notes : la saison en cours change chaque semaine (figé au 13/07/2026 sans cette étape).
+    run([sys.executable, "scripts/backfill_bigfive_ratings.py", "--saison-courante"], check=False, timeout=300)
     run([sys.executable, "scripts/build_national_player_form.py"], check=False, timeout=180)
     run([sys.executable, "scripts/over_under_backtest.py"], check=False, timeout=90)
     run([sys.executable, "scripts/build_club_logos.py"], check=False, timeout=90)

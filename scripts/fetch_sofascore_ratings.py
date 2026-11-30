@@ -18,11 +18,13 @@ sys.path.insert(0, str(Path(__file__).resolve().parents[1]))
 
 import pandas as pd
 import ScraperFC as sfc
+from src.ecriture import ecrire_json_si_non_vide
+from src.saison import saison_libelle, saison_sofascore
 
 ROOT = Path(__file__).resolve().parents[1]
 OUT = ROOT / "data" / "team_power.json"
 SITE = Path("C:/Users/valen/Documents/Projets/Projets_Informatiques/Perso/valentinmartine/public/data/team_power.json")
-SEASON = "25/26"
+SEASON = saison_sofascore()
 LEAGUES = {
     "England Premier League": "ENG-Premier League",
     "Spain La Liga": "ESP-La Liga",
@@ -88,13 +90,14 @@ def main() -> int:
     teams.sort(key=lambda t: t["power"], reverse=True)
     payload = {
         "generated_at": datetime.now(timezone.utc).isoformat(timespec="seconds"),
-        "season": "2025-2026",
+        "season": saison_libelle(),
         "source": "Sofascore (via ScraperFC)",
         "definition": ("Note Sofascore /10 par joueur (multi-critères, dépendante du poste). "
                        "Puissance d'équipe = somme des notes du XI le plus utilisé (/110)."),
         "teams": teams,
     }
-    OUT.write_text(json.dumps(payload, ensure_ascii=False, indent=1), encoding="utf-8")
+    if not ecrire_json_si_non_vide(OUT, payload, len(teams)):
+        return 0
     if SITE.parent.exists():
         SITE.write_text(json.dumps(payload, ensure_ascii=False, indent=1), encoding="utf-8")
     print(f"écrit {len(teams)} équipes -> {OUT.name}")
