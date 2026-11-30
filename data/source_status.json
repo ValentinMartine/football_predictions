@@ -1,5 +1,5 @@
 {
-  "checked_at": "2026-11-29T15:43:02+00:00",
+  "checked_at": "2026-11-30T19:30:07+00:00",
   "source": "football-data.co.uk",
   "fallback_source": "football-data.org",
   "base_url": "https://www.football-data.co.uk/mmz4281/{season}/{league}.csv",
