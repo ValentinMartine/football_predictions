@@ -1,7 +1,7 @@
 {
  "source": "Understat via soccerdata",
  "note": "Historical Big Five player-match aggregates. Understat player data is reliable from 2014 onward; 2000-2013 remain match/team-history only.",
- "generated_at": "2026-07-13T19:09:59.611640+00:00",
+ "generated_at": "2026-12-01T21:21:18.753039+00:00",
  "season_default": "2025-2026",
  "leagues": [
   "ENG-Premier League",
@@ -601497,6 +601497,35 @@
    "season": "2024-2025",
    "league": "GER-Bundesliga",
    "error": "'list' object has no attribute 'values'"
+  },
+  {
+   "season": "2026-2027",
+   "league": "ENG-Premier League",
+   "error": "too many values to unpack (expected 3)"
+  },
+  {
+   "season": "2026-2027",
+   "league": "ESP-La Liga",
+   "error": "too many values to unpack (expected 3)"
+  },
+  {
+   "season": "2026-2027",
+   "league": "ITA-Serie A",
+   "error": "too many values to unpack (expected 3)"
+  },
+  {
+   "season": "2026-2027",
+   "league": "GER-Bundesliga",
+   "error": "too many values to unpack (expected 3)"
+  },
+  {
+   "season": "2026-2027",
+   "league": "FRA-Ligue 1",
+   "error": "too many values to unpack (expected 3)"
+  },
+  {
+   "season": "2026-2027",
+   "error": "No player data recovered for 2026-2027"
   }
  ]
 }
