@@ -1,7 +1,7 @@
 {
  "source": "Understat via soccerdata",
  "note": "Historical Big Five player-match aggregates. Understat player data is reliable from 2014 onward; 2000-2013 remain match/team-history only.",
- "generated_at": "2026-12-05T01:04:29.529405+00:00",
+ "generated_at": "2026-12-05T15:52:17.941608+00:00",
  "season_default": "2025-2026",
  "leagues": [
   "ENG-Premier League",
