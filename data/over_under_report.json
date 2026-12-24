@@ -1,8 +1,8 @@
 {
-  "generated_at": "2026-12-23T21:21:39+00:00",
+  "generated_at": "2026-12-24T14:14:56+00:00",
   "market": "Over/Under 2.5 buts",
   "model": "Score Poisson (2 régresseurs LightGBM), P(Over) calibrée (isotone)",
-  "n_test": 16511,
+  "n_test": 16517,
   "over_rate_pct": 52.0,
   "closing_avg": {
     "n_bets": 3658,
@@ -11,10 +11,10 @@
     "final_bankroll": 4.83
   },
   "line_shopping": {
-    "n_bets": 7166,
+    "n_bets": 7167,
     "roi_pct": -1.03,
     "win_rate_pct": 47.8,
-    "final_bankroll": 82.49
+    "final_bankroll": 81.8
   },
   "by_tier": {
     "top5": {
@@ -24,10 +24,10 @@
       "final_bankroll": 674.59
     },
     "mineures": {
-      "n_bets": 5209,
+      "n_bets": 5210,
       "roi_pct": -1.7,
       "win_rate_pct": 48.0,
-      "final_bankroll": 122.28
+      "final_bankroll": 121.26
     }
   },
   "mean_clv_pct": 4.31,
