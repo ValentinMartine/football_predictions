@@ -1,5 +1,5 @@
 {
-  "generated_at": "2026-12-27T13:47:08+00:00",
+  "generated_at": "2026-12-27T21:19:57+00:00",
   "market": "Over/Under 2.5 buts",
   "model": "Score Poisson (2 régresseurs LightGBM), P(Over) calibrée (isotone)",
   "n_test": 16517,
