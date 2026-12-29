@@ -1,36 +1,36 @@
 {
-  "generated_at": "2026-12-28T21:19:54+00:00",
+  "generated_at": "2026-12-29T15:23:07+00:00",
   "market": "Over/Under 2.5 buts",
   "model": "Score Poisson (2 régresseurs LightGBM), P(Over) calibrée (isotone)",
-  "n_test": 16517,
+  "n_test": 16595,
   "over_rate_pct": 52.0,
   "closing_avg": {
-    "n_bets": 3658,
+    "n_bets": 3676,
     "roi_pct": -8.6,
     "win_rate_pct": 46.8,
-    "final_bankroll": 4.83
+    "final_bankroll": 4.74
   },
   "line_shopping": {
-    "n_bets": 7167,
+    "n_bets": 7194,
     "roi_pct": -1.03,
     "win_rate_pct": 47.8,
-    "final_bankroll": 81.8
+    "final_bankroll": 81.76
   },
   "by_tier": {
     "top5": {
-      "n_bets": 1957,
-      "roi_pct": -0.81,
-      "win_rate_pct": 47.4,
-      "final_bankroll": 674.59
+      "n_bets": 1962,
+      "roi_pct": -0.76,
+      "win_rate_pct": 47.5,
+      "final_bankroll": 697.62
     },
     "mineures": {
-      "n_bets": 5210,
+      "n_bets": 5232,
       "roi_pct": -1.7,
       "win_rate_pct": 48.0,
-      "final_bankroll": 121.26
+      "final_bankroll": 117.19
     }
   },
-  "mean_clv_pct": 4.31,
-  "clv_n_bets": 3435,
+  "mean_clv_pct": 4.32,
+  "clv_n_bets": 3451,
   "note": "Testé sur 19 championnats (dont divisions inférieures), ~13 500 matchs de test. Aucun edge à la clôture. Le line shopping ramène près de l'équilibre sur le top 5 (~0 %) mais reste négatif sur les ligues mineures (le modèle y est moins précis, ce qui annule leur inefficience supposée). CLV positive mais jamais convertie en ROI. Conclusion honnête : aucun profit fiable démontrable sur ces marchés publics."
 }
